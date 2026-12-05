@@ -1,5 +1,36 @@
 # Changelog
 
+## [10.1.0](https://github.com/ppat/github-workflows/compare/v10.0.0...v10.1.0) (2026-12-05)
+
+
+### 🧹 Miscellaneous
+
+* **internal-dependencies:** update davidanson/markdownlint-cli2 (non-major) ([#745](https://github.com/ppat/github-workflows/issues/745)) ([ca56cc2](https://github.com/ppat/github-workflows/commit/ca56cc27cf9c96e53be67cb7b0a49946855ab4b8))
+
+
+### ✨ Features
+
+* **github-actions:** update actions/create-github-app-token (v3.3.0 -&gt; v3.4.0) ([#751](https://github.com/ppat/github-workflows/issues/751)) ([169392d](https://github.com/ppat/github-workflows/commit/169392db2dc2e8ba5a65bd53eeb536a1cb760dc4))
+* **github-actions:** update ppat/homelab-ops-actions (v3.1.0 -&gt; v3.2.0) ([#754](https://github.com/ppat/github-workflows/issues/754)) ([70e34d9](https://github.com/ppat/github-workflows/commit/70e34d9b1d950af71ed17f6e8aa4e20e08934b48))
+* **github-actions:** update ppat/homelab-ops-actions (v3.2.0 -&gt; v3.3.0) ([#763](https://github.com/ppat/github-workflows/issues/763)) ([7864cc7](https://github.com/ppat/github-workflows/commit/7864cc78f1e5e87d7b4763d423e8eaa1a09b2d82))
+* **shipped-dependencies:** update jdx/jactionlint (v2.5.0 -&gt; v2.6.0) ([#749](https://github.com/ppat/github-workflows/issues/749)) ([8e3efb6](https://github.com/ppat/github-workflows/commit/8e3efb613f03cccfcf3c13e7360016bcea2b6380))
+* **shipped-dependencies:** update renovatebot/renovate (44.247.2 -&gt; 44.257.9) ([#760](https://github.com/ppat/github-workflows/issues/760)) ([560f83c](https://github.com/ppat/github-workflows/commit/560f83c63e63edbe448923fd03fcf23603034be6))
+* **shipped-dependencies:** update renovatebot/renovate (44.257.9 -&gt; 44.264.1) ([#764](https://github.com/ppat/github-workflows/issues/764)) ([c454539](https://github.com/ppat/github-workflows/commit/c4545394b6017544b00700dc5e70d3b82b2323ee))
+* **shipped-dependencies:** update renovatebot/renovate to v44.247.2 ([#752](https://github.com/ppat/github-workflows/issues/752)) ([69fb340](https://github.com/ppat/github-workflows/commit/69fb3408f58f821af69063c9a941bde6f04ec365))
+* **shipped-dependencies:** update zizmorcore/zizmor (v1.32.0 -&gt; v1.33.1) ([#762](https://github.com/ppat/github-workflows/issues/762)) ([1631129](https://github.com/ppat/github-workflows/commit/16311294851d3e04097ed282065a391450f6b19b))
+* update ppat/renovate-presets (v1.0.1 -&gt; v1.1.0) ([#747](https://github.com/ppat/github-workflows/issues/747)) ([8fcbb4b](https://github.com/ppat/github-workflows/commit/8fcbb4b91799746e7086727fe574d967f5101816))
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **shipped-dependencies:** update astral-sh/uv (0.13.10 -&gt; 0.13.12) ([#766](https://github.com/ppat/github-workflows/issues/766)) ([4bb5128](https://github.com/ppat/github-workflows/commit/4bb51283be37ed2d84c163680f06652bc696673d))
+* **shipped-dependencies:** update astral-sh/uv (0.13.8 -&gt; 0.13.9) ([#746](https://github.com/ppat/github-workflows/issues/746)) ([9285741](https://github.com/ppat/github-workflows/commit/9285741eb3775ad342e507e5d9b176a4caee895c))
+* **shipped-dependencies:** update astral-sh/uv (0.13.9 -&gt; 0.13.10) ([#756](https://github.com/ppat/github-workflows/issues/756)) ([e2227c1](https://github.com/ppat/github-workflows/commit/e2227c14f31d2b31e1a34d25f89dc8f528583a08))
+* **shipped-dependencies:** update bun (1.4.4 -&gt; 1.4.5) ([#750](https://github.com/ppat/github-workflows/issues/750)) ([5c6406f](https://github.com/ppat/github-workflows/commit/5c6406f8a599a26cf936e73ca081fa9ad9e5f4bc))
+* **shipped-dependencies:** update kubernetes/kubernetes (v1.37.2 -&gt; v1.37.3) ([#759](https://github.com/ppat/github-workflows/issues/759)) ([5a3ae5b](https://github.com/ppat/github-workflows/commit/5a3ae5bd774daa2452c698aadbefb671c2a76879))
+* **shipped-dependencies:** update opentofu/opentofu (v1.13.10 -&gt; v1.13.11) ([#765](https://github.com/ppat/github-workflows/issues/765)) ([b83880b](https://github.com/ppat/github-workflows/commit/b83880bbdcf65f8334097946d0113bb5879647dd))
+* **shipped-dependencies:** update opentofu/opentofu (v1.13.9 -&gt; v1.13.10) ([#753](https://github.com/ppat/github-workflows/issues/753)) ([30269ad](https://github.com/ppat/github-workflows/commit/30269addcc1772fc6006983aa61390ba83688307))
+
 ## [10.0.0](https://github.com/ppat/github-workflows/compare/v9.0.0...v10.0.0) (2026-11-16)
 
 
