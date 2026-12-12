@@ -25,7 +25,7 @@ env:
   # renovate: datasource=github-releases depName=adrienverge/yamllint
   YAMLLINT_VERSION: "1.38.0"
   # renovate: datasource=python-version depName=python
-  PYTHON_VERSION: "3.15.2"
+  PYTHON_VERSION: "3.15.3"
   # renovate: datasource=github-releases depName=astral-sh/uv
   UV_VERSION: "0.13.13"
 
