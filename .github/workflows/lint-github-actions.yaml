@@ -27,7 +27,7 @@ env:
   # jactionlint shells out to this binary for the `shellcheck` rule; pin it so the
   # findings do not drift with whatever the runner image happens to ship.
   # renovate: datasource=github-releases depName=koalaman/shellcheck
-  SHELLCHECK_VERSION: "v0.11.0"
+  SHELLCHECK_VERSION: "v0.12.0"
 
 jobs:
   github-actions:
