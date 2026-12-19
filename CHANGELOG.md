@@ -1,5 +1,15 @@
 # Changelog
 
+## [10.1.1](https://github.com/ppat/github-workflows/compare/v10.1.0...v10.1.1) (2026-12-19)
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **shipped-dependencies:** update aquaproj/aqua (v2.66.1 -&gt; v2.66.2) ([#785](https://github.com/ppat/github-workflows/issues/785)) ([a073325](https://github.com/ppat/github-workflows/commit/a0733254c2ca62a0b0277006f9fd497fabb72901))
+* **shipped-dependencies:** update astral-sh/uv (0.13.14 -&gt; 0.13.15) ([#778](https://github.com/ppat/github-workflows/issues/778)) ([3f794e4](https://github.com/ppat/github-workflows/commit/3f794e4012079395fc1a9673229aa90885e1c476))
+* **shipped-dependencies:** update jdx/jactionlint (v2.7.1 -&gt; v2.7.2) ([#779](https://github.com/ppat/github-workflows/issues/779)) ([13f3655](https://github.com/ppat/github-workflows/commit/13f3655204661434b94f57cdd37a6982f33fe56f))
+* update alpine (3.25.0 -&gt; 3.25.1) ([#783](https://github.com/ppat/github-workflows/issues/783)) ([73b6f07](https://github.com/ppat/github-workflows/commit/73b6f07e24be14b7d65ac2293a5d46f231bafd8b))
+
 ## [10.1.0](https://github.com/ppat/github-workflows/compare/v10.0.0...v10.1.0) (2026-12-14)
 
 
