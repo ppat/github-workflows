@@ -34,7 +34,7 @@ on:
 
 env:
   # renovate: datasource=github-releases depName=hadolint/hadolint
-  HADOLINT_VERSION: "v2.15.1"
+  HADOLINT_VERSION: "v2.16.1"
 
 jobs:
   hadolint:
