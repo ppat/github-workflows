@@ -110,11 +110,19 @@ hand-edit either.
 `renovate.yaml` wraps [`renovatebot/github-action`](https://github.com/renovatebot/github-action) as a
 reusable workflow for consumers. This repo also consumes it on itself via `self-renovate.yaml` (daily
 schedule, dry-run on PRs touching the workflow), using `.github/renovate.json`, which extends shared
-presets from [`ppat/renovate-presets`](https://github.com/ppat/renovate-presets) plus three local overlay
-files: `.github/renovate/group.json` (groups related npm packages into one PR),
-`.github/renovate/release-age.json` (minimum release age before some major/minor bumps are opened), and
-`.github/renovate/exceptions.json` (version ceilings for tools with known compatibility constraints, each
-with a `description` explaining why).
+presets from [`ppat/renovate-presets`](https://github.com/ppat/renovate-presets) plus local overlay
+files under `.github/renovate/`:
+
+| File | Purpose |
+| --- | --- |
+| `config-migration.json` | Gives config-migration PRs the header `chore(renovate):`. Must stay first in `extends` (see its `description`) |
+| `group.json` | Groups related npm packages into one PR |
+| `release-age.json` | Minimum release age before some major/minor bumps are opened |
+| `exceptions.json` | Version ceilings for tools with known compatibility constraints, each with a `description` explaining why |
+| `scopes.json` | Maps Renovate's commit headers onto this repo's scopes, loaded last so its rules win (see [.claude/rules/commits.md](.claude/rules/commits.md)) |
+
+These overlays resolve from `main` on GitHub, not from the working tree, so a change to one affects Renovate only
+after it merges.
 
 `update-aqua-checksums.yaml` is a separate reusable workflow (not part of the Renovate config) that keeps
 `aqua-checksum.json` lockfiles current for repos using [`aqua`](https://aquaproj.github.io/) as a tool
