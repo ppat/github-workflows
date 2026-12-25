@@ -38,7 +38,7 @@ on:
 
 env:
   # renovate: datasource=github-releases depName=aquaproj/aqua
-  AQUA_VERSION: "2.66.6"
+  AQUA_VERSION: "2.66.7"
 
 jobs:
   update-aqua-checksums:
