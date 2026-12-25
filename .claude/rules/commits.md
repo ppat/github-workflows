@@ -191,6 +191,53 @@ matches it by package name and would call it internal — do not add a package-n
 not narrow the manager-level defaults to exclude `bun` because `package.json` ships: the SHIPS rule promotes it, and
 that default is what stops a dep the narrower upstream matchers miss from landing on the empty scope.
 
+### One dependency, pinned on both sides
+
+A language runtime or tool is often pinned in a file that ships and in one that does not. Python sits in
+`lint-pre-commit.yaml` and in `.pre-commit-config.yaml`'s `default_language_version`. The commitlint packages sit in
+`package.json` and in the commitlint hook's `additional_dependencies`. Every copy carries a `# renovate:` comment or a
+native manager, so Renovate puts them in one branch: the same `depName` gives the same branch, and `group.json` names
+the rest. One PR then moves every copy and none drift apart. That PR crosses the artifact boundary, which is allowed
+when the copies have to move together, and its header takes the shipped classification because that has the larger
+effect on consumers.
+
+Renovate does not get there on its own. In a branch with several upgrades it takes the type as the highest across the
+members (`feat` > `fix` > `chore`), counting only members with semantic commits enabled. It takes the scope, a set
+`commitMessagePrefix` and `automerge` from whichever member sorts first, and that order compares byte offsets across
+different files, so it is arbitrary (`combineSemanticCommits` and `generateBranchConfig` in
+`lib/workers/repository/updates/generate.ts`). Left alone, the commitlint group came out as
+`feat(internal-dependencies)`, which commitlint rejects. A node major came out as `chore(internal-dependencies)` with
+no `!`, which would ship a major under a patch release.
+
+`scopes.json` makes the header independent of member order by resolving it per branch, with Renovate's template
+helpers over the branch's `upgrades` array:
+
+| Field | Set where | Resolves to |
+| --- | --- | --- |
+| `semanticCommitScope` | every rule that would otherwise set `internal-dependencies` | `shipped-dependencies` if any member of the branch carries that scope, else `internal-dependencies` |
+| `commitMessagePrefix` on a major | the NO BREAKING MARKER rule | `feat(shipped-dependencies)!:` or `feat(github-actions)!:` if any member carries that BREAKING MARKER prefix, else the plain prefix |
+
+Nothing names a package. Any dependency that comes to share a branch with a shipped pin is handled without a config
+change, and a non-shipping branch keeps its internal header. The second row also covers a `uses:` ref shared by a
+`self-*.yaml` workflow and a reusable one. The type is left alone: the shipped member already lifts the branch to
+`feat` or `fix`.
+
+`automerge` is not handled the same way, because a template cannot set a boolean. Today the shared default preset
+already sets `automerge: false` on every major, so a major branch cannot merge itself whichever member sorts first.
+If a preset upgrade ever re-enables automerge for internal majors, a major shared with a shipped pin would inherit
+it from an internal member that sorts first.
+
+Do not stretch this into grouping different dependencies. Majors stay in their own branch (`separateMajorMinor`), so
+a major that breaks one consumer does not hold up minor bumps elsewhere. Two runtimes never share a PR. Keep every
+copy of one dependency on the same `depName` and the same `minimumReleaseAge`. A different `depName` gives a
+different branch. A copy still inside its release age is dropped from the branch until it matures, so the copies
+drift apart in the meantime.
+
 Every rule in `scopes.json` must earn its place: remove each in turn and re-resolve the whole set, and a rule changing
 nothing in either reachable or latent cells is dead. Run that before adding a rule and after any preset upgrade — a
 rule load-bearing under one preset version can go dead under the next.
+
+To re-resolve locally, run `renovate --platform=local` with `LOG_LEVEL=trace`, read the `generateBranchConfig` and
+`commitMessage:` lines, and first replace `.github/renovate.json` in a scratch clone with a copy whose
+`github>ppat/github-workflows//...` extends are inlined. Those presets resolve from `main` on GitHub, not from the
+working tree, so without inlining, the run tests `main`'s rules and a change under review has no effect.

@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "packageRules": [
     {
-      "description": "CONSERVATIVE DEFAULT: the shared presets classify these managers as internal-dependencies, but with narrower matchers -- bun/npm/poetry only for dev depTypes, mise only at the repo root. This claims the scope for the whole manager so a dep those matchers miss cannot fall through to the empty scope, which is reserved for repo-level policy. The file-based SHIPS rules below promote the ones that do reach a consumer",
+      "description": "CONSERVATIVE DEFAULT: the shared presets classify these managers as internal-dependencies, but with narrower matchers -- bun/npm/poetry only for dev depTypes, mise only at the repo root. This claims the scope for the whole manager so a dep those matchers miss cannot fall through to the empty scope, which is reserved for repo-level policy. The file-based SHIPS rules below promote the ones that do reach a consumer The scope is a template that resolves per branch. It becomes shipped-dependencies when any other upgrade in the same branch already carries that scope, because Renovate takes a multi-upgrade branch's scope from whichever member sorts first, in an order that is arbitrary across files. See 'One dependency, pinned on both sides' in .claude/rules/commits.md",
       "commitBody": "",
       "matchManagers": [
         "bun",
@@ -12,25 +12,25 @@
         "poetry",
         "pre-commit"
       ],
-      "semanticCommitScope": "internal-dependencies",
+      "semanticCommitScope": "{{#if (includes (lookupArray upgrades \"semanticCommitScope\") \"shipped-dependencies\")}}shipped-dependencies{{else}}internal-dependencies{{/if}}",
       "semanticCommitType": "chore"
     },
     {
-      "description": "CONSERVATIVE DEFAULT: a lockfile refresh carries no semver level, so nothing derives its scope. Default it to internal-dependencies and let the file-based rule further down promote the one lockfile that does ship. Placed before that rule deliberately -- later rules win. Also covers the upstream rule that matches lockFileMaintenance with no manager filter",
+      "description": "CONSERVATIVE DEFAULT: a lockfile refresh carries no semver level, so nothing derives its scope. Default it to internal-dependencies and let the file-based rule further down promote the one lockfile that does ship. Placed before that rule deliberately -- later rules win. Also covers the upstream rule that matches lockFileMaintenance with no manager filter The scope is the same per-branch template as the first rule, for the same reason",
       "commitBody": "",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
-      "semanticCommitScope": "internal-dependencies",
+      "semanticCommitScope": "{{#if (includes (lookupArray upgrades \"semanticCommitScope\") \"shipped-dependencies\")}}shipped-dependencies{{else}}internal-dependencies{{/if}}",
       "semanticCommitType": "chore"
     },
     {
-      "description": "CONSERVATIVE DEFAULT: this repo's custom regex managers scan every *.yaml and every Dockerfile, not just workflows, so a '# renovate:' pin can land outside a shipped path (.pre-commit-config.yaml, zizmor.yaml, a fixture). Default those to internal-dependencies instead of letting them fall through to the empty scope, which is reserved for repo-level policy. The file-based SHIPS rule below promotes the ones inside reusable workflows",
+      "description": "CONSERVATIVE DEFAULT: this repo's custom regex managers scan every *.yaml and every Dockerfile, not just workflows, so a '# renovate:' pin can land outside a shipped path (.pre-commit-config.yaml, zizmor.yaml, a fixture). Default those to internal-dependencies instead of letting them fall through to the empty scope, which is reserved for repo-level policy. The file-based SHIPS rule below promotes the ones inside reusable workflows The scope is the same per-branch template as the first rule, for the same reason",
       "commitBody": "",
       "matchManagers": [
         "custom.regex"
       ],
-      "semanticCommitScope": "internal-dependencies",
+      "semanticCommitScope": "{{#if (includes (lookupArray upgrades \"semanticCommitScope\") \"shipped-dependencies\")}}shipped-dependencies{{else}}internal-dependencies{{/if}}",
       "semanticCommitType": "chore"
     },
     {
@@ -72,14 +72,14 @@
       "semanticCommitType": "fix"
     },
     {
-      "description": "SHIPS: any version pinned anywhere inside a reusable workflow file is resolved in the caller's CI. The extglob excludes self-*.yaml, so this selects exactly what it claims and does not depend on a later rule to undo it. No matchUpdateTypes on purpose, so no update type can fall through to an upstream scope this repo rejects",
+      "description": "SHIPS: any version pinned anywhere inside a reusable workflow file is resolved in the caller's CI. The extglob excludes self-*.yaml, so this selects exactly what it claims and does not depend on a later rule to undo it. No matchUpdateTypes on purpose, so no update type can fall through to an upstream scope this repo rejects The scope is the same per-branch template as the first rule, for the same reason",
       "matchFileNames": [
         "test/*"
       ],
       "matchManagers": [
         "custom.regex"
       ],
-      "semanticCommitScope": "internal-dependencies",
+      "semanticCommitScope": "{{#if (includes (lookupArray upgrades \"semanticCommitScope\") \"shipped-dependencies\")}}shipped-dependencies{{else}}internal-dependencies{{/if}}",
       "semanticCommitType": "chore"
     },
     {
@@ -169,8 +169,8 @@
       ]
     },
     {
-      "description": "NO BREAKING MARKER by default: the shared default preset marks every major breaking, which is the right conservative default but wrong here for anything that cannot reach a consumer. Strip it back to a plain prefix, then let the BREAKING MARKER rules below re-add '!' for the paths that do ship. Excludes the kubernetes manager so the kubernetes-api rule above keeps its own prefix",
-      "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}:",
+      "description": "NO BREAKING MARKER by default: the shared default preset marks every major breaking, which is the right conservative default but wrong here for anything that cannot reach a consumer. Strip it back to a plain prefix, then let the BREAKING MARKER rules below re-add '!' for the paths that do ship. Excludes the kubernetes manager so the kubernetes-api rule above keeps its own prefix. If any upgrade in the branch carries a BREAKING MARKER prefix, the whole branch takes it. Renovate uses the prefix of whichever member sorts first, and leaves members with semanticCommits disabled (the BREAKING MARKER rules) out of its type calculation, so without this a major shared with a non-shipping copy loses its '!' and its feat",
+      "commitMessagePrefix": "{{#if (includes (lookupArray upgrades \"commitMessagePrefix\") \"feat(shipped-dependencies)!:\")}}feat(shipped-dependencies)!:{{else if (includes (lookupArray upgrades \"commitMessagePrefix\") \"feat(github-actions)!:\")}}feat(github-actions)!:{{else}}{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}:{{/if}}",
       "matchManagers": [
         "bun",
         "custom.regex",
