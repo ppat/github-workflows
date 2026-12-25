@@ -48,6 +48,34 @@ jobs:
           [settings.pypi]
           uvx         = true
 
+    # pre-commit builds each hook environment with `virtualenv -p <default_language_version.python>`, which
+    # needs that exact interpreter on PATH. The caller's pin moves on the caller's schedule, not with
+    # PYTHON_VERSION, so install the version it asks for as well. Without this, every PYTHON_VERSION bump
+    # here breaks each caller that pins a python version until it bumps its own pin to match.
+    - name: Install python version requested by caller's pre-commit config
+      working-directory: ./current
+      # yamllint disable-line rule:indentation
+      run: |
+        if [[ ! -f .pre-commit-config.yaml ]]; then
+          exit 0
+        fi
+        requested="$(awk '
+          /^default_language_version:/ { in_block = 1; next }
+          in_block && /^[^[:space:]#]/ { exit }
+          in_block && /^[[:space:]]+python:/ {
+            sub(/^[[:space:]]+python:[[:space:]]*/, ""); sub(/[[:space:]]*#.*$/, ""); gsub(/["\047]/, "")
+            print; exit
+          }' .pre-commit-config.yaml)"
+        # pre-commit accepts "python3.12" as well as "3.12"; "default", "system" and a bare major need nothing extra
+        version="${requested#python}"
+        if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+ ]] || [[ "${version}" == "${PYTHON_VERSION}" ]]; then
+          echo "No additional python needed (requested: '${requested:-none}', installed: ${PYTHON_VERSION})"
+          exit 0
+        fi
+        echo "Caller's pre-commit config requests python ${version}, installing it alongside ${PYTHON_VERSION}"
+        mise install "python@${version}"
+        echo "$(mise where "python@${version}")/bin" >> "${GITHUB_PATH}"
+
     - name: Install pre-commit hooks
       working-directory: ./current
       run: pre-commit install --install-hooks --hook-type pre-commit
