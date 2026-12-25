@@ -1,5 +1,51 @@
 # Changelog
 
+## [11.0.0](https://github.com/ppat/github-workflows/compare/v10.1.0...v11.0.0) (2026-12-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* **shipped-dependencies:** update renovatebot/renovate (44.264.1 -> 45.41.3) ([#771](https://github.com/ppat/github-workflows/issues/771))
+
+### 🧹 Miscellaneous
+
+* **internal-dependencies:** update DavidAnson/markdownlint-cli2 (non-major) ([#758](https://github.com/ppat/github-workflows/issues/758)) ([1aea958](https://github.com/ppat/github-workflows/commit/1aea9586967edfa0ffb379ff8463a2ec9955e991))
+* **renovate:** migrate config .github/renovate.json ([#755](https://github.com/ppat/github-workflows/issues/755)) ([e28304b](https://github.com/ppat/github-workflows/commit/e28304bf89b1ef9ab0cb7a65e059374ba0bc9a15))
+* **renovate:** move every copy of a dependency in one PR and scope it as shipped ([#795](https://github.com/ppat/github-workflows/issues/795)) ([a17d88f](https://github.com/ppat/github-workflows/commit/a17d88f92bf89e366d9e407b46202ac9d74097aa))
+* **shipped-dependencies:** update lockfile bun ( -&gt; ) ([#761](https://github.com/ppat/github-workflows/issues/761)) ([926d1d6](https://github.com/ppat/github-workflows/commit/926d1d69e0655e326ff7a7e15d245fee7f7342e1))
+
+
+### ✨ Features
+
+* **github-actions:** update actions/create-github-app-token (v3.4.0 -&gt; v3.5.0) ([#788](https://github.com/ppat/github-workflows/issues/788)) ([0c00cce](https://github.com/ppat/github-workflows/commit/0c00cce087ed1eb1969163641db8e99b8d847b65))
+* **github-actions:** update ppat/homelab-ops-actions (v3.3.0 -&gt; v3.4.0) ([#793](https://github.com/ppat/github-workflows/issues/793)) ([6c63c72](https://github.com/ppat/github-workflows/commit/6c63c72c3c8d03e6e41471d3203cc8f3bab2056e))
+* **shipped-dependencies:** update commitlint packages (non-major) ([#768](https://github.com/ppat/github-workflows/issues/768)) ([14d7b08](https://github.com/ppat/github-workflows/commit/14d7b08fa0206435b698a9cf72ce86e7fb5323d7))
+* **shipped-dependencies:** update fluxcd/flux2 (v2.9.6 -&gt; v2.10.1) ([#757](https://github.com/ppat/github-workflows/issues/757)) ([d7ca6e1](https://github.com/ppat/github-workflows/commit/d7ca6e196e37bfe45f2c64a07808c6fc8602a67c))
+* **shipped-dependencies:** update hadolint/hadolint (v2.15.1 -&gt; v2.16.1) ([#780](https://github.com/ppat/github-workflows/issues/780)) ([067fe20](https://github.com/ppat/github-workflows/commit/067fe20dd0c66972089f390cb78df45189d4f727))
+* **shipped-dependencies:** update hadolint/hadolint (v2.16.1 -&gt; v2.17.0) ([#794](https://github.com/ppat/github-workflows/issues/794)) ([d12fabb](https://github.com/ppat/github-workflows/commit/d12fabba5c561548d160ab4049828c07401e5367))
+* **shipped-dependencies:** update release-please (17.11.2 -&gt; 17.13.0) ([#776](https://github.com/ppat/github-workflows/issues/776)) ([cba51e7](https://github.com/ppat/github-workflows/commit/cba51e73807719f7f72d2b7701690bff369358e7))
+* **shipped-dependencies:** update renovatebot/renovate (44.264.1 -&gt; 45.41.3) ([#771](https://github.com/ppat/github-workflows/issues/771)) ([b10d64d](https://github.com/ppat/github-workflows/commit/b10d64dc19c366cee19944aecbdc2bc40a5e0ea8))
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **github-actions:** update ppat/homelab-ops-actions (v3.4.0 -&gt; v3.4.1) ([#799](https://github.com/ppat/github-workflows/issues/799)) ([21ce32d](https://github.com/ppat/github-workflows/commit/21ce32dff821c6190c08bad6308be788e3202188))
+* **github-actions:** update renovatebot/github-action (v46.3.13 -&gt; v46.3.15) ([#781](https://github.com/ppat/github-workflows/issues/781)) ([d7067da](https://github.com/ppat/github-workflows/commit/d7067da7a22b7c353c77ad6835ef64dd5bb7d09b))
+* **reusable-workflows:** key lint-pre-commit's hook cache on the runtimes its hooks are built on ([#798](https://github.com/ppat/github-workflows/issues/798)) ([eec17da](https://github.com/ppat/github-workflows/commit/eec17da44c6ab82cd5ba709c9e5d8c8489e3892c))
+* **reusable-workflows:** lint-pre-commit installs the python the caller's pre-commit config pins ([#796](https://github.com/ppat/github-workflows/issues/796)) ([cfea49a](https://github.com/ppat/github-workflows/commit/cfea49a23edc01e2ec9b1478c6ade5153847bc53))
+* **shipped-dependencies:** update aquaproj/aqua (v2.66.1 -&gt; v2.66.2) ([#785](https://github.com/ppat/github-workflows/issues/785)) ([a073325](https://github.com/ppat/github-workflows/commit/a0733254c2ca62a0b0277006f9fd497fabb72901))
+* **shipped-dependencies:** update aquaproj/aqua (v2.66.2 -&gt; v2.66.6) ([#787](https://github.com/ppat/github-workflows/issues/787)) ([bb905e8](https://github.com/ppat/github-workflows/commit/bb905e82667bec8c0a6c3808ad445ff602f3650d))
+* **shipped-dependencies:** update aquaproj/aqua (v2.66.6 -&gt; v2.66.7) ([#789](https://github.com/ppat/github-workflows/issues/789)) ([56d02ae](https://github.com/ppat/github-workflows/commit/56d02ae605dd26896bacd11a750abd2a73a57c62))
+* **shipped-dependencies:** update astral-sh/uv (0.13.14 -&gt; 0.13.15) ([#778](https://github.com/ppat/github-workflows/issues/778)) ([3f794e4](https://github.com/ppat/github-workflows/commit/3f794e4012079395fc1a9673229aa90885e1c476))
+* **shipped-dependencies:** update astral-sh/uv (0.13.15 -&gt; 0.13.17) ([#784](https://github.com/ppat/github-workflows/issues/784)) ([91acda1](https://github.com/ppat/github-workflows/commit/91acda1831ddc4db46d610b72de16b435654b915))
+* **shipped-dependencies:** update fluxcd/flux2 (v2.10.1 -&gt; v2.10.2) ([#791](https://github.com/ppat/github-workflows/issues/791)) ([b7c3e3f](https://github.com/ppat/github-workflows/commit/b7c3e3f18bce4428b20d68cba908279e3220ea01))
+* **shipped-dependencies:** update jdx/jactionlint (v2.7.1 -&gt; v2.7.2) ([#779](https://github.com/ppat/github-workflows/issues/779)) ([13f3655](https://github.com/ppat/github-workflows/commit/13f3655204661434b94f57cdd37a6982f33fe56f))
+* **shipped-dependencies:** update opentofu/opentofu (v1.13.11 -&gt; v1.13.12) ([#786](https://github.com/ppat/github-workflows/issues/786)) ([3bf00db](https://github.com/ppat/github-workflows/commit/3bf00db84450161127b1a440af2d2667d55a40e2))
+* **shipped-dependencies:** update opentofu/opentofu (v1.13.12 -&gt; v1.13.13) ([#790](https://github.com/ppat/github-workflows/issues/790)) ([a8131ba](https://github.com/ppat/github-workflows/commit/a8131bae49f707729986f30f88ba64bacb2cd48e))
+* **shipped-dependencies:** update python (3.15.2 -&gt; 3.15.3) ([#773](https://github.com/ppat/github-workflows/issues/773)) ([b503cb7](https://github.com/ppat/github-workflows/commit/b503cb78c213f8a73360af23da306ac75e1d7e0b))
+* **shipped-dependencies:** update release-please (17.13.0 -&gt; 17.13.1) ([#792](https://github.com/ppat/github-workflows/issues/792)) ([093fdf0](https://github.com/ppat/github-workflows/commit/093fdf0290ba500c62aa1925208e461a02320278))
+* update alpine (3.25.0 -&gt; 3.25.1) ([#783](https://github.com/ppat/github-workflows/issues/783)) ([73b6f07](https://github.com/ppat/github-workflows/commit/73b6f07e24be14b7d65ac2293a5d46f231bafd8b))
+
 ## [10.1.0](https://github.com/ppat/github-workflows/compare/v10.0.0...v10.1.0) (2026-12-14)
 
 
