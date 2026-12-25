@@ -30,13 +30,39 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
+    # pre-commit's hook environments are built on the runtimes in the caller's default_language_version, or
+    # on PYTHON_VERSION when none is pinned. Fold them into extra_cache_key so a change in any of them starts
+    # a fresh cache instead of restoring environments built on another runtime (setup-repository-tools adds
+    # the runner platform itself). The key is an input to setup-repository-tools, which does the checkout,
+    # so the caller's pre-commit config is read through the API here, before that step.
+    - name: Set pre-commit cache key
+      id: pre-commit-cache
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GIT_REF: ${{ inputs.git_ref }}
+        REPOSITORY: ${{ github.repository }}
+      # yamllint disable-line rule:indentation
+      run: |
+        pins="$(
+          { gh api -H 'Accept: application/vnd.github.raw' \
+              "repos/${REPOSITORY}/contents/.pre-commit-config.yaml?ref=${GIT_REF}" 2>/dev/null || true; } \
+          | awk '
+              /^default_language_version:/ { in_block = 1; next }
+              in_block && /^[^[:space:]#]/ { exit }
+              in_block && /^[[:space:]]+[a-z_]+:/ { sub(/[[:space:]]*#.*$/, ""); gsub(/[[:space:]"\047]/, ""); print }
+            ' | sort
+        )"
+        echo "Runtimes: PYTHON_VERSION=${PYTHON_VERSION}, caller pins: ${pins//$'\n'/ }"
+        runtimes_hash="$(printf 'python:%s\n%s\n' "${PYTHON_VERSION}" "${pins}" | sha256sum | cut -c1-16)"
+        echo "key=pre-commit-${runtimes_hash}" >> "${GITHUB_OUTPUT}"
+
     - name: Setup repository and tools
       uses: ppat/homelab-ops-actions/actions/setup-repository-tools@47ab12715ba5b3fc307c280a735ec80e2f2aae20 # v3.4.1
       with:
         current_git_ref: ${{ inputs.git_ref }}
         current_repository: ${{ github.repository }}
         extra_cache_path: ~/.cache/pre-commit/
-        extra_cache_key: pre-commit
+        extra_cache_key: ${{ steps.pre-commit-cache.outputs.key }}
         mise_ignore_cfg: ${{ inputs.mise_ignore_cfg }}
         mise_log_level: ${{ inputs.mise_log_level }}
         token: ${{ secrets.GITHUB_TOKEN }}
