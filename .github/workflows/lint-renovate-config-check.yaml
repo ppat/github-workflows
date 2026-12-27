@@ -50,26 +50,50 @@ jobs:
           [settings.npm]
           package_manager   = "bun"
 
+    # bun skips dependencies' install scripts, so re2 (which Renovate uses to evaluate regexes) never fetches
+    # its native module. Without it the validator falls back to JavaScript RegExp and accepts patterns that
+    # Renovate itself rejects, while still reporting success. Run re2's own install script, which downloads
+    # its prebuilt binary. The validate step fails if the fallback ever happens again.
+    - name: Install re2 native module for renovate
+      shell: bash
+      # yamllint disable-line rule:indentation
+      run: |
+        re2_dir="$(mise where "npm:renovate@${RENOVATE_VERSION}")/node_modules/re2"
+        if [[ ! -f "${re2_dir}/build/Release/re2.node" ]]; then
+          (cd "${re2_dir}" && npm run install)
+        fi
+
     - name: Validate renovate config files
       env:
         RENOVATE_CONFIG_FILES: ${{ inputs.files }}
       shell: bash
       working-directory: ./current
+      # Given file arguments, renovate-config-validator validates them as global (self-hosted) config, which
+      # accepts global-only options (allowedCommands, onboarding, repositories, ...) that Renovate rejects in
+      # a repository config or preset at runtime. --no-global validates them as repository config instead.
       # yamllint disable-line rule:indentation
       run: |
+        validate() {
+          local output rc=0
+          echo "${1}:"
+          output="$(renovate-config-validator --no-global "${1}" 2>&1)" || rc=$?
+          printf '%s\n' "${output}" | sed 's/^/    /'
+          if grep -q 'RE2 not usable' <<< "${output}"; then
+            echo "::error::renovate-config-validator could not load RE2, so its regex validation is inaccurate"
+            return 1
+          fi
+          return "${rc}"
+        }
         if [[ "${RENOVATE_CONFIG_FILES}" == "ALL" ]]; then
           echo "Validating main configuration..."
-          echo ".github/renovate.json:"
-          renovate-config-validator .github/renovate.json | pr -t -o 4
+          validate .github/renovate.json
           echo "Validating all 'extends' configuration files..."
           for rc in $(find .github/renovate -type f -name '*.json' | sort); do
-            echo "${rc}:"
-            renovate-config-validator "${rc}" | pr -t -o 4
+            validate "${rc}"
           done
         else
           echo "Validating changed configuration files..."
           for rc in ${RENOVATE_CONFIG_FILES}; do
-            echo "${rc}:"
-            renovate-config-validator "${rc}" | pr -t -o 4
+            validate "${rc}"
           done
         fi
