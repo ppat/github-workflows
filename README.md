@@ -23,7 +23,7 @@ releases, and dependency updates.
 | [`lint-yaml.yaml`](.github/workflows/lint-yaml.yaml) | Lint YAML with `yamllint`. |
 | [`lint-zizmor.yaml`](.github/workflows/lint-zizmor.yaml) | Audit GitHub Actions workflows for security issues with [`zizmor`](https://github.com/zizmorcore/zizmor). `min_severity`/`min_confidence`/`persona` inputs tune what gets reported (defaulting to the org-wide `medium`/`high`/`regular`); `advisory_only: true` reports findings without failing the job. |
 | [`release-please.yaml`](.github/workflows/release-please.yaml) | Cut PR-batched releases (changelog + version + tag) with [`release-please`](https://github.com/googleapis/release-please), driven by conventional commits. |
-| [`renovate.yaml`](.github/workflows/renovate.yaml) | Run a self-hosted [Renovate](https://github.com/renovatebot/renovate) against a repository. |
+| [`renovate.yaml`](.github/workflows/renovate.yaml) | Run a self-hosted [Renovate](https://github.com/renovatebot/renovate) against a repository. uv is on `PATH` in the Renovate container, so `mise lock` can lock PyPI tools installed through uv. |
 | [`update-aqua-checksums.yaml`](.github/workflows/update-aqua-checksums.yaml) | Recompute [`aqua`](https://aquaproj.github.io/) checksum lockfiles and push the result as a signed commit. |
 
 Each workflow's `inputs:`/`secrets:`/`outputs:` block in its YAML file is the authoritative interface —
