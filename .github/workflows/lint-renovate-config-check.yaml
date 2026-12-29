@@ -50,26 +50,36 @@ jobs:
           [settings.npm]
           package_manager   = "bun"
 
+    # Given file arguments, renovate-config-validator validates them as global (self-hosted) config, which
+    # accepts global-only options (allowedCommands, onboarding, repositories, ...) that Renovate rejects in a
+    # repository config or preset. --no-global validates them as repository config. Every file is validated
+    # before the step fails, so one bad file does not hide problems in the rest. RENOVATE_X_IGNORE_RE2 tells
+    # Renovate to use JavaScript RegExp directly instead of trying to load re2's native module, which the
+    # bun install does not build.
     - name: Validate renovate config files
       env:
         RENOVATE_CONFIG_FILES: ${{ inputs.files }}
+        RENOVATE_X_IGNORE_RE2: "true"
       shell: bash
       working-directory: ./current
       # yamllint disable-line rule:indentation
       run: |
+        failed=0
+        validate() {
+          echo "${1}:"
+          renovate-config-validator --no-global "${1}" | sed 's/^/    /' || failed=1
+        }
         if [[ "${RENOVATE_CONFIG_FILES}" == "ALL" ]]; then
           echo "Validating main configuration..."
-          echo ".github/renovate.json:"
-          renovate-config-validator .github/renovate.json | pr -t -o 4
+          validate .github/renovate.json
           echo "Validating all 'extends' configuration files..."
           for rc in $(find .github/renovate -type f -name '*.json' | sort); do
-            echo "${rc}:"
-            renovate-config-validator "${rc}" | pr -t -o 4
+            validate "${rc}"
           done
         else
           echo "Validating changed configuration files..."
           for rc in ${RENOVATE_CONFIG_FILES}; do
-            echo "${rc}:"
-            renovate-config-validator "${rc}" | pr -t -o 4
+            validate "${rc}"
           done
         fi
+        exit "${failed}"
