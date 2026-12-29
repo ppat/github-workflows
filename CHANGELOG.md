@@ -1,5 +1,27 @@
 # Changelog
 
+## [12.0.0](https://github.com/ppat/github-workflows/compare/v11.0.0...v12.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **github-actions:** update renovatebot/github-action (v46.3.15 -> v48.0.0) ([#802](https://github.com/ppat/github-workflows/issues/802))
+
+### 🧹 Miscellaneous
+
+* **shipped-dependencies:** update lockfile bun ( -&gt; ) ([#804](https://github.com/ppat/github-workflows/issues/804)) ([7afbf3e](https://github.com/ppat/github-workflows/commit/7afbf3ef840332900f0d8ba0bc796ec4e32eaa6b))
+
+
+### ✨ Features
+
+* **github-actions:** update renovatebot/github-action (v46.3.15 -&gt; v48.0.0) ([#802](https://github.com/ppat/github-workflows/issues/802)) ([537e6f1](https://github.com/ppat/github-workflows/commit/537e6f17d575a902fb3bf6d25456d3db7cc23827))
+* **shipped-dependencies:** update renovatebot/renovate (45.41.3 -&gt; 45.48.0) ([#803](https://github.com/ppat/github-workflows/issues/803)) ([a289d31](https://github.com/ppat/github-workflows/commit/a289d31961574169d4b9830661970b5da46a9ef6))
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **reusable-workflows:** validate every Renovate config file as repository config ([#806](https://github.com/ppat/github-workflows/issues/806)) ([e7fe68d](https://github.com/ppat/github-workflows/commit/e7fe68d0b1ccdfd6dd11a04116795eb4e56427ed))
+
 ## [11.0.0](https://github.com/ppat/github-workflows/compare/v10.1.0...v11.0.0) (2026-12-25)
 
 
