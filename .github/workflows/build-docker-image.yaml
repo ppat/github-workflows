@@ -113,7 +113,7 @@ jobs:
     # action cannot own (runner, timeout, permissions, the checkout, and secrets as inputs).
     - name: Build and publish image
       id: build
-      uses: ppat/homelab-ops-actions/actions/build-docker-image@b29230f9dbd29c4dd537f3710cb7c81f21f9db24 # v3.6.0
+      uses: ppat/homelab-ops-actions/actions/build-docker-image@d07063e1990c0cc35884283bb62ee57031c891f5 # v3.7.0
       with:
         image_context_path: ${{ inputs.image_context_path }}
         platforms: ${{ inputs.platforms }}
