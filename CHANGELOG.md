@@ -1,5 +1,20 @@
 # Changelog
 
+## [12.1.0](https://github.com/ppat/github-workflows/compare/v12.0.0...v12.1.0) (2027-01-02)
+
+
+### ✨ Features
+
+* **github-actions:** update ppat/homelab-ops-actions (v3.4.1 -&gt; v3.6.0) ([#810](https://github.com/ppat/github-workflows/issues/810)) ([5e60ee2](https://github.com/ppat/github-workflows/commit/5e60ee249ff980cf219727cf8bf12ea27ad12a21))
+* **github-actions:** update ppat/homelab-ops-actions (v3.6.0 -&gt; v3.7.0) ([#812](https://github.com/ppat/github-workflows/issues/812)) ([3dbe383](https://github.com/ppat/github-workflows/commit/3dbe3836522db4675d2dc9200443fb207bead72b))
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* **github-actions:** update renovatebot/github-action (v48.0.0 -&gt; v48.0.1) ([#808](https://github.com/ppat/github-workflows/issues/808)) ([3405af1](https://github.com/ppat/github-workflows/commit/3405af1cf56ae8e01a163ce67a18bda34afad1b4))
+* **shipped-dependencies:** update opentofu/opentofu (v1.13.13 -&gt; v1.13.14) ([#809](https://github.com/ppat/github-workflows/issues/809)) ([499b1e5](https://github.com/ppat/github-workflows/commit/499b1e527f1ba8209a88750292847563ffd2ecec))
+* update ppat/renovate-presets (v1.1.0 -&gt; v1.1.1) ([#813](https://github.com/ppat/github-workflows/issues/813)) ([f3c79dc](https://github.com/ppat/github-workflows/commit/f3c79dcee09f78f1cd3b7e295c8d6e01ab8eb7a5))
+
 ## [12.0.0](https://github.com/ppat/github-workflows/compare/v11.0.0...v12.0.0) (2026-12-29)
 
 
